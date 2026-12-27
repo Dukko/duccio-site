@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A little lamp for a crowded calendar &middot; Duccio Mondanelli</title>
+  <meta name="description" content="Build notes on Lumetto, a calm workspace for calendar, reminders, Trello, and meeting notes, and the rules that keep its automation trustworthy.">
+  <meta name="date" content="2026-12-27">
+  <link rel="alternate" type="application/rss+xml" title="Duccio Mondanelli &middot; Writing" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="/">Duccio Mondanelli<span>.</span></a>
+    <nav class="site" aria-label="Site">
+      <a href="/">About</a>
+      <a href="/writing/" aria-current="page">Writing</a>
+      <a href="/projects/">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="post">
+      <span class="label">Build notes &middot; Lab project</span>
+      <h1>A little lamp for a crowded calendar</h1>
+      <p class="byline">Duccio Mondanelli &middot; 2026 &middot; ~4 min read</p>
+
+      <p>
+        This one started with a petty complaint. I wanted a Mac calendar that could hide one event. Not delete it, not decline it, not hide the whole calendar. Just get that one block out of my face.
+      </p>
+
+      <p>
+        The app I found that did it cost more than I wanted to pay. So, naturally, I built an entire calendar app. It is called <a class="inline" href="https://lumetto.dev/">Lumetto</a>, and yes, it hides events.
+      </p>
+
+      <h2>The problem: the day lives in four places</h2>
+
+      <p>
+        Meetings are in the calendar. Errands are in Reminders. Projects are in Trello. The notes for the meeting are in a folder somewhere. Each tool is fine. The work of holding all four in my head is the part that is not fine.
+      </p>
+
+      <p>
+        In Italian, a lumetto is a small lamp, the kind on a desk or a nightstand. It does not light the whole room. It lights what is in front of you. That became the brief: the next meeting, the tasks for today, the notes for this call.
+      </p>
+
+      <div class="callout">
+        <p class="callout-label">The principle</p>
+        <p>A good tool does not show you everything. It shows you what you need for the next step.</p>
+      </div>
+
+      <h2>The build</h2>
+
+      <h2>1. Put tasks where time is</h2>
+      <p>
+        A to-do list never tells you that you are out of hours. A calendar does. Lumetto puts Reminders and Trello cards next to the calendar, and "Organize my day" fits them into the open gaps. Overdue goes first, then today, then what is coming up. It leaves a buffer around meetings.
+      </p>
+
+      <p>
+        There is no AI in that step. It is a set of plain rules, so the same day gives the same plan. And it only proposes. I look at the blocks, then I say yes.
+      </p>
+
+      <figure>
+        <img src="/writing/images/lumetto-organize-my-day.png" alt="Lumetto's schedule preview, with three queued tasks placed into the open windows between meetings" width="508" height="430" loading="lazy">
+        <figcaption>Organize my day, from the interactive preview on lumetto.dev. Sample data.</figcaption>
+      </figure>
+
+      <h2>2. Share the time, not the reason</h2>
+      <p>
+        Coworkers need to know I am not free at 1:30. They do not need to know it is the dentist. Busy Mirroring copies a personal event to a work calendar as a block that says "Busy." The title, location, and notes stay behind.
+      </p>
+
+      <h2>3. Never write over a person's notes</h2>
+      <p>
+        Lumetto can match past notes to a meeting and start a prep page in a folder of Markdown files. It can create a new file. If a file with that name exists, it cannot replace it. That rule sits in the code, not in a warning box.
+      </p>
+
+      <div class="callout">
+        <p class="callout-label">The principle</p>
+        <p>Automation earns trust by what it refuses to do without asking.</p>
+      </div>
+
+      <h2>Your calendar is none of my business</h2>
+
+      <p>
+        A calendar is a diary with better formatting. So the Apple apps read the calendars already on your device, and your settings sync through your own iCloud. There are no analytics and no ads. If you add your own AI key, the relevant bits go straight to the provider you chose. If you never add one, none of it goes to an AI company.
+      </p>
+
+      <h2>Where it stands</h2>
+
+      <p>
+        The version you host yourself is out now. It is free, with every feature included, and the code is on <a class="inline" href="https://github.com/Dukko/lumetto">GitHub</a>. The iPhone, iPad, and Mac apps are not on the App Store yet. When they are, the core will be free, and a paid Pro tier will cover the automation, such as Organize my day and Busy Mirroring. You can leave your email at <a class="inline" href="https://lumetto.dev/">lumetto.dev</a> for one note at launch.
+      </p>
+
+      <p>
+        I built it with a lot of AI help on the code, under my direction and review. It is new, so expect rough edges, and tell me when you find one.
+      </p>
+
+      <h2>Where this connects to my day job</h2>
+
+      <p>
+        I support people who are learning to teach while they are already working in schools. Nobody in that spot needs another place to check. When I design something for them, the first question is what it replaces. The second is what it asks of them on their worst Tuesday.
+      </p>
+
+      <p>
+        Lumetto is the same question pointed at my own desk. If you are fighting your calendar too, I'd enjoy comparing notes. Find me on <a class="inline" href="https://www.linkedin.com/in/ducciomondanelli/">LinkedIn</a>.
+      </p>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Duccio Mondanelli. Views are my own, not my employer's.</p>
+    <p>I use AI tools to help draft and edit. The ideas and mistakes are still mine.</p>
+    <p><a href="https://www.linkedin.com/in/ducciomondanelli/">LinkedIn</a> &nbsp;/&nbsp; <a href="https://github.com/Dukko">GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

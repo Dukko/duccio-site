@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teaching my AI what I skip &middot; Duccio Mondanelli</title>
+  <meta name="description" content="Build notes on Bleedr, a swipeable RSS reader that records what I skip, skim, read, and save, so my AI tools can learn my actual reading taste.">
+  <meta name="date" content="2026-12-27">
+  <link rel="alternate" type="application/rss+xml" title="Duccio Mondanelli &middot; Writing" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="/">Duccio Mondanelli<span>.</span></a>
+    <nav class="site" aria-label="Site">
+      <a href="/">About</a>
+      <a href="/writing/" aria-current="page">Writing</a>
+      <a href="/projects/">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="post">
+      <span class="label">Build notes &middot; Lab project</span>
+      <h1>Teaching my AI what I skip</h1>
+      <p class="byline">Duccio Mondanelli &middot; 2026 &middot; ~4 min read</p>
+
+      <p>
+        My RSS reader knows what I subscribed to. It has no idea what I actually like. Those are very different lists.
+      </p>
+
+      <p>
+        So I built <a class="inline" href="https://github.com/Dukko/bleedr">Bleedr</a>. It is an RSS reader you swipe, like a dating app for articles. Left to skip, right to save, up to read. Every swipe is also a small, honest note about my taste, and my AI tools can read those notes.
+      </p>
+
+      <h2>The problem: a subscription is not a preference</h2>
+
+      <p>
+        I follow a feed because of one great post. Then I skip its next thirty. The reader marks all of them as read, and the record now says I read everything. It is tidy and it is wrong.
+      </p>
+
+      <p>
+        This is the same itch behind my <a class="inline" href="/writing/hardcover-ai-librarian.html">Hardcover librarian</a>. That one learned from books I had finished and rated. Articles are harder, because nobody rates an article. But I do make a decision about every single one. The decision was just never written down.
+      </p>
+
+      <div class="callout">
+        <p class="callout-label">The principle</p>
+        <p>Skipping is data. If you only record what people finish, you lose half of what they told you.</p>
+      </div>
+
+      <h2>The build</h2>
+
+      <h2>1. Make the decision the interface</h2>
+      <p>
+        One card at a time. Bleedr pulls my unread stack from <a class="inline" href="https://miniflux.app/">Miniflux</a> and sends the keepers to <a class="inline" href="https://karakeep.app/">Karakeep</a>. No folders, no list of 400 unread items staring back at me. One article, one choice, next.
+      </p>
+
+      <h2>2. Do not trust the open</h2>
+      <p>
+        Opening an article does not count as reading it. Bleedr estimates how long the piece should take, times how long I stay, and pauses when I leave the app. Under 25% is a skim, worth nothing. At 25% or more it counts as a read.
+      </p>
+
+      <p>
+        A skip is -1. A read is +2, a save is +3, and reading then saving is +4. The numbers are a judgment call. So is the 25% line. I would rather have a rule I can see and argue with than a mystery score.
+      </p>
+
+      <h2>3. Let my tools read the notes</h2>
+      <p>
+        Bleedr comes with a small server I host myself. It keeps every signal in a plain text log and writes a taste profile from it: the feeds I favor, the ones I keep skipping, the topics that hold up. It speaks <a class="inline" href="https://modelcontextprotocol.io/">MCP</a>, so an AI assistant can ask for that profile before it recommends anything.
+      </p>
+
+      <figure>
+        <img src="/writing/images/bleedr-demo.png" alt="Bleedr's Insights screen on a phone, showing feed and topic scores, next to a terminal log of a skip, a read and save, and a save being sent to the server" width="1040" height="600" loading="lazy">
+        <figcaption>Three swipes in, using demo articles. The scores on the left come from the log on the right.</figcaption>
+      </figure>
+
+      <h2>What it still gets wrong</h2>
+
+      <p>
+        The timer measures time, not attention. If I leave an article open and stare out the window, Bleedr thinks I am reading. It is a better guess than counting opens. It is still a guess.
+      </p>
+
+      <p>
+        It is also a young app on young tools. It is written in <a class="inline" href="https://blood-lang.org">Blood</a>, a new language, on top of <a class="inline" href="https://github.com/erkamyaman/blood-native">Blood Native</a>, and AI did a good share of the coding with me directing, reviewing, and testing. You need your own Miniflux to use it. There is a demo stack if you just want to swipe.
+      </p>
+
+      <div class="callout">
+        <p class="callout-label">The principle</p>
+        <p>Every measure is a stand-in for the thing you care about. Say out loud where it breaks.</p>
+      </div>
+
+      <h2>Where this connects to my day job</h2>
+
+      <p>
+        Education is full of opens that get counted as reads. The module was clicked. The training was attended. The form was submitted. None of that tells you whether anything landed.
+      </p>
+
+      <p>
+        The fix is not more tracking. It is choosing a signal closer to the real thing, being honest about its limits, and paying attention to what people skip. When a busy person ignores something we made, that is feedback about what we made.
+      </p>
+
+      <p>
+        The code is free and open source on <a class="inline" href="https://github.com/Dukko/bleedr">GitHub</a>. If you try it, or you have a better rule than my 25%, find me on <a class="inline" href="https://www.linkedin.com/in/ducciomondanelli/">LinkedIn</a>.
+      </p>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Duccio Mondanelli. Views are my own, not my employer's.</p>
+    <p>I use AI tools to help draft and edit. The ideas and mistakes are still mine.</p>
+    <p><a href="https://www.linkedin.com/in/ducciomondanelli/">LinkedIn</a> &nbsp;/&nbsp; <a href="https://github.com/Dukko">GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
